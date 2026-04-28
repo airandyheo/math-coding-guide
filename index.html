@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>수학 진도 × 코딩 연계 로드맵 | 디랩코딩 평택캠퍼스</title>
+<meta name="description" content="7세부터 중3까지 학년별 수학 개념과 코딩 학습의 연결고리를 한눈에 — 2022 개정 교육과정 기준">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#FAFAF7;
+    --bg-card:#FFFFFF;
+    --bg-soft:#F4F2EC;
+    --bg-info:#F1EEE3;
+    --text:#2C2C2A;
+    --text-2:#5F5E5A;
+    --text-3:#8E8C84;
+    --border:rgba(44,44,42,0.08);
+    --border-2:rgba(44,44,42,0.14);
+    --accent:#0F6E56;
+    --accent-soft:#E1F5EE;
+    --highlight:#FFF4A3;
+    --highlight-text:#5C4A00;
+    /* 학년 색상 */
+    --c-kinder-bg:#FAEEDA;--c-kinder-tx:#854F0B;--c-kinder-bd:#EF9F27;
+    --c-elem1-bg:#EAF3DE;--c-elem1-tx:#3B6D11;--c-elem1-bd:#639922;
+    --c-elem2-bg:#E1F5EE;--c-elem2-tx:#0F6E56;--c-elem2-bd:#1D9E75;
+    --c-mid-bg:#E6F1FB;--c-mid-tx:#185FA5;--c-mid-bd:#378ADD;
+    --c-block-bg:#FAECE7;--c-block-tx:#993C1D;--c-block-bd:#D85A30;
+    --c-py-bg:#EEEDFE;--c-py-tx:#3C3489;--c-py-bd:#7F77DD;
+    --c-ai-bg:#E1F5EE;--c-ai-tx:#085041;--c-ai-bd:#1D9E75;
+    --c-new-bg:#EEEDFE;--c-new-tx:#3C3489;
+    --shadow-sm:0 1px 2px rgba(44,44,42,0.04);
+    --shadow-md:0 4px 14px rgba(44,44,42,0.06);
+    --radius:10px;
+    --radius-lg:14px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* Header */
+  .header{
+    background:linear-gradient(180deg,#F8F6EE 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--border);
+    padding:42px 0 36px;
+    text-align:center;
+  }
+  .brand{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .header h1{
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+    color:var(--text);
+  }
+  .header h1 .x{color:var(--accent);font-weight:400;margin:0 4px}
+  .header .subtitle{
+    font-size:15px;
+    color:var(--text-2);
+  }
+  /* Search */
+  .search-section{
+    margin-top:-22px;
+    margin-bottom:28px;
+    position:relative;
+    z-index:10;
+  }
+  .search-wrap{
+    background:var(--bg-card);
+    border:1px solid var(--border-2);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 18px;
+    transition:border-color 0.18s,box-shadow 0.18s;
+  }
+  .search-wrap:focus-within{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(15,110,86,0.12),var(--shadow-md);
+  }
+  .search-icon{flex-shrink:0;color:var(--text-3)}
+  #search{
+    flex:1;
+    border:none;
+    outline:none;
+    font:inherit;
+    font-size:15px;
+    background:transparent;
+    color:var(--text);
+    padding:4px 0;
+  }
+  #search::placeholder{color:var(--text-3)}
+  .clear-btn{
+    width:24px;height:24px;
+    border:none;background:var(--bg-soft);
+    border-radius:50%;color:var(--text-2);
+    cursor:pointer;display:none;
+    align-items:center;justify-content:center;
+    font-size:14px;line-height:1;
+    transition:background 0.15s;
+  }
+  .clear-btn:hover{background:#E5E2D8}
+  .clear-btn.show{display:flex}
+  .search-meta{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--text-2);
+    text-align:center;
+    min-height:20px;
+  }
+  .search-meta strong{color:var(--accent);font-weight:600}
+  /* 검색 도움말 */
+  .search-hints{
+    display:flex;flex-wrap:wrap;gap:6px;
+    justify-content:center;margin-top:12px;
+  }
+  .hint{
+    font-size:12px;color:var(--text-2);
+    background:var(--bg-card);border:1px solid var(--border);
+    padding:4px 10px;border-radius:14px;cursor:pointer;
+    transition:all 0.15s;
+  }
+  .hint:hover{border-color:var(--accent);color:var(--accent)}
+  /* Info box */
+  .info-box{
+    background:var(--bg-info);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:16px 20px;
+    margin-bottom:28px;
+    font-size:13px;
+  }
+  .info-box .info-title{
+    font-weight:600;color:var(--text);
+    margin-bottom:8px;display:flex;align-items:center;gap:8px;
+  }
+  .info-title::before{
+    content:'';width:4px;height:14px;background:var(--accent);
+    border-radius:2px;
+  }
+  .info-box .info-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:4px 16px;color:var(--text-2);
+  }
+  .info-grid p{margin:0}
+  .legend{
+    margin-top:10px;padding-top:10px;
+    border-top:1px solid var(--border);
+    display:flex;gap:16px;flex-wrap:wrap;font-size:12px;
+    color:var(--text-2);
+  }
+  /* Tabs */
+  .tabs{
+    display:flex;gap:4px;
+    border-bottom:1px solid var(--border-2);
+    margin-bottom:28px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    background:none;border:none;
+    padding:12px 18px;
+    font:inherit;font-size:14px;font-weight:500;
+    color:var(--text-2);cursor:pointer;
+    border-bottom:2px solid transparent;
+    margin-bottom:-1px;
+    white-space:nowrap;
+    transition:color 0.15s,border-color 0.15s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+  .tab-count{
+    background:var(--accent);color:#fff;
+    font-size:11px;font-weight:600;
+    padding:1px 7px;border-radius:10px;min-width:18px;
+    text-align:center;display:none;
+  }
+  .tab-count.show{display:inline-block}
+  /* Panels */
+  .panel{display:none}
+  .panel.active{display:block;animation:fadeIn 0.2s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  /* Section */
+  .section{margin-bottom:32px}
+  .section-title{font-size:17px;font-weight:600;margin-bottom:4px;color:var(--text)}
+  .section-sub{font-size:13px;color:var(--text-2);margin-bottom:14px}
+  .grid{display:grid;gap:14px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:880px){.grid-3{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.grid-3{grid-template-columns:1fr}}
+  /* Card */
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    transition:opacity 0.2s,border-color 0.15s,box-shadow 0.15s;
+  }
+  .card:hover{border-color:var(--border-2);box-shadow:var(--shadow-sm)}
+  .card.hidden{display:none}
+  .card-head{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:12px;flex-wrap:wrap;
+  }
+  .card-title{font-size:15px;font-weight:600;color:var(--text)}
+  .card-meta{font-size:12px;color:var(--text-3);margin-left:auto}
+  .pill{
+    display:inline-flex;align-items:center;
+    padding:3px 10px;border-radius:12px;
+    font-size:11px;font-weight:600;border:1px solid;
+  }
+  .pill-kinder{background:var(--c-kinder-bg);color:var(--c-kinder-tx);border-color:var(--c-kinder-bd)}
+  .pill-elem1{background:var(--c-elem1-bg);color:var(--c-elem1-tx);border-color:var(--c-elem1-bd)}
+  .pill-elem2{background:var(--c-elem2-bg);color:var(--c-elem2-tx);border-color:var(--c-elem2-bd)}
+  .pill-mid{background:var(--c-mid-bg);color:var(--c-mid-tx);border-color:var(--c-mid-bd)}
+  .pill-block{background:var(--c-block-bg);color:var(--c-block-tx);border-color:var(--c-block-bd)}
+  .pill-py{background:var(--c-py-bg);color:var(--c-py-tx);border-color:var(--c-py-bd)}
+  .pill-ai{background:var(--c-ai-bg);color:var(--c-ai-tx);border-color:var(--c-ai-bd)}
+  .badge-new{
+    background:var(--c-new-bg);color:var(--c-new-tx);
+    font-size:10px;font-weight:600;
+    padding:1px 6px;border-radius:8px;
+    margin-left:6px;letter-spacing:0.02em;
+  }
+  .item-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+  .item-list li{
+    font-size:13px;color:var(--text-2);
+    padding-left:14px;position:relative;line-height:1.55;
+  }
+  .item-list li::before{
+    content:'';position:absolute;left:2px;top:9px;
+    width:4px;height:4px;border-radius:50%;
+    background:var(--text-3);
+  }
+  .item-list li strong{color:var(--text);font-weight:600}
+  .card-note{
+    margin-top:12px;padding-top:10px;
+    border-top:1px solid var(--border);
+    font-size:11px;color:var(--text-3);line-height:1.55;
+  }
+  /* Tables (코딩 필수 수학) */
+  .domain-card{
+    background:var(--bg-card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;
+    transition:opacity 0.2s;
+  }
+  .domain-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .domain-name{font-size:16px;font-weight:600;color:var(--text)}
+  .table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  .table th{
+    text-align:left;padding:10px 12px 8px;
+    font-size:11px;font-weight:600;
+    color:var(--text-3);text-transform:uppercase;letter-spacing:0.04em;
+    border-bottom:1px solid var(--border);
+  }
+  .table td{
+    padding:10px 12px;
+    border-bottom:1px solid var(--border);
+    color:var(--text);vertical-align:middle;line-height:1.55;
+  }
+  .table tbody tr:last-child td{border-bottom:none}
+  .table tbody tr.searchable.hidden{display:none}
+  .table tbody tr.searchable{transition:opacity 0.2s}
+  /* Roadmap */
+  .roadmap-step{
+    display:flex;gap:16px;margin-bottom:14px;align-items:flex-start;
+    transition:opacity 0.2s;
+  }
+  .roadmap-step.hidden{display:none}
+  .step-marker{
+    flex-shrink:0;width:60px;text-align:center;
+    border-radius:var(--radius);padding:8px 4px;
+    font-size:11px;font-weight:700;line-height:1.4;
+    border:1px solid;
+  }
+  .roadmap-card{flex:1;background:var(--bg-card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:16px 18px;}
+  .roadmap-head{
+    display:flex;align-items:baseline;gap:10px;margin-bottom:12px;flex-wrap:wrap;
+  }
+  .roadmap-title{font-size:15px;font-weight:600;color:var(--text)}
+  .roadmap-sub{font-size:12px;color:var(--text-3)}
+  .roadmap-cols{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  }
+  @media(max-width:600px){.roadmap-cols{grid-template-columns:1fr}}
+  .roadmap-col-title{
+    font-size:11px;font-weight:600;color:var(--text-2);
+    text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;
+  }
+  .roadmap-tools{
+    margin-top:12px;padding-top:10px;
+    border-top:1px solid var(--border);
+    font-size:12px;color:var(--text-2);
+  }
+  .roadmap-tools strong{color:var(--text);font-weight:600}
+  /* Highlight */
+  mark{
+    background:var(--highlight);
+    color:var(--highlight-text);
+    padding:1px 2px;border-radius:3px;
+    font-weight:500;
+  }
+  /* Empty state */
+  .empty-state{
+    text-align:center;padding:48px 20px;
+    color:var(--text-3);
+    background:var(--bg-soft);
+    border-radius:var(--radius);
+    margin:24px 0;
+    display:none;
+  }
+  .empty-state.show{display:block}
+  .empty-state .em-title{font-size:14px;font-weight:600;color:var(--text-2);margin-bottom:4px}
+  .empty-state .em-sub{font-size:13px}
+  /* Footer */
+  footer{
+    margin-top:64px;padding:28px 0 40px;
+    border-top:1px solid var(--border);
+    text-align:center;font-size:12px;color:var(--text-3);
+  }
+  footer strong{color:var(--text-2);font-weight:600}
+  /* ───── Mobile (≤640px) ───── */
+  @media(max-width:640px){
+    .container{padding:0 16px}
+    .header{padding:28px 0 24px}
+    .header h1{font-size:23px;line-height:1.3}
+    .header h1 .x{margin:0 2px}
+    .header .subtitle{font-size:13px;padding:0 8px}
+    .brand{font-size:10px;margin-bottom:10px}
+    .search-section{margin-top:-18px;margin-bottom:20px}
+    .search-wrap{padding:11px 14px;gap:10px;border-radius:12px}
+    #search{font-size:16px} /* iOS 자동 줌 방지 */
+    #search::placeholder{font-size:13px}
+    .search-icon{width:16px;height:16px}
+    .search-meta{font-size:12px;margin-top:8px}
+    .search-hints{gap:5px;margin-top:10px}
+    .hint{font-size:11px;padding:3px 9px}
+    .info-box{padding:13px 15px;margin-bottom:20px;font-size:12px}
+    .info-box .info-grid{grid-template-columns:1fr;gap:3px}
+    .info-box .info-title{font-size:13px}
+    .legend{font-size:11px;gap:10px;margin-top:8px;padding-top:8px}
+    .tabs{margin-bottom:20px;gap:0}
+    .tab{padding:10px 12px;font-size:13px;gap:6px}
+    .tab-count{font-size:10px;padding:1px 6px;min-width:16px}
+    .section{margin-bottom:24px}
+    .section-title{font-size:15px}
+    .section-sub{font-size:12px;margin-bottom:12px}
+    .grid{gap:10px}
+    .card{padding:14px 16px}
+    .card-head{gap:8px;margin-bottom:10px}
+    .card-title{font-size:14px}
+    .card-meta{font-size:11px}
+    .item-list li{font-size:12.5px;padding-left:13px;line-height:1.5}
+    .item-list li::before{top:8px;width:3px;height:3px}
+    .card-note{font-size:10.5px;line-height:1.5}
+    /* 코딩 필수 수학: 모바일에서 테이블 → 카드 형식으로 변환 */
+    .domain-card{padding:14px 16px;margin-bottom:10px}
+    .domain-head{gap:8px;margin-bottom:10px}
+    .domain-name{font-size:14px}
+    .table{font-size:12px}
+    .table thead{display:none}
+    .table,.table tbody,.table tr,.table td{display:block;width:auto}
+    .table tr.searchable{
+      background:var(--bg-soft);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:11px 13px;
+      margin-bottom:8px;
+    }
+    .table tr.searchable td{
+      border-bottom:none!important;
+      padding:2px 0;
+      width:auto!important;
+    }
+    .table tr.searchable td:nth-child(1){
+      font-weight:600;font-size:13.5px;color:var(--text);margin-bottom:4px;
+    }
+    .table tr.searchable td:nth-child(2){
+      font-size:12px;color:var(--text-2);line-height:1.55;margin-bottom:6px;
+    }
+    .table tr.searchable td:nth-child(3){padding-top:2px}
+    /* 로드맵 */
+    .roadmap-step{gap:10px;margin-bottom:10px}
+    .step-marker{width:50px;padding:7px 3px;font-size:10.5px;line-height:1.35}
+    .roadmap-card{padding:13px 14px}
+    .roadmap-head{gap:8px;margin-bottom:10px}
+    .roadmap-title{font-size:14px}
+    .roadmap-sub{font-size:11px}
+    .roadmap-cols{gap:14px}
+    .roadmap-col-title{font-size:10.5px;margin-bottom:6px}
+    .roadmap-tools{font-size:11px;margin-top:10px;padding-top:8px;line-height:1.5}
+    /* 일반 */
+    .pill{font-size:10.5px;padding:2px 8px}
+    .badge-new{font-size:9.5px;padding:1px 5px}
+    footer{margin-top:40px;padding:20px 0 32px;font-size:11px}
+  }
+  /* ───── Tiny screens (≤380px) ───── */
+  @media(max-width:380px){
+    .header h1{font-size:21px}
+    .tab{padding:9px 10px;font-size:12.5px}
+    .step-marker{width:46px;font-size:10px}
+    .hint{font-size:10.5px;padding:3px 8px}
+  }
+  /* Print styles */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .header{padding:20px 0 16px;background:none}
+    .search-section,.tabs,.search-hints,footer{display:none!important}
+    .panel{display:block!important;page-break-inside:auto}
+    .info-box{background:#f9f9f9}
+    .card,.domain-card,.roadmap-card{
+      box-shadow:none;border:1px solid #ddd;
+      page-break-inside:avoid;
+    }
+    .card.hidden,.roadmap-step.hidden,.table tbody tr.hidden{display:flex!important}
+    .table tbody tr.hidden{display:table-row!important}
+    .grid-3{grid-template-columns:repeat(3,1fr)!important}
+    .header h1{font-size:22pt}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <p class="brand">디랩코딩 평택캠퍼스 · 학습 가이드</p>
+    <h1>수학 진도<span class="x">×</span>코딩 연계 로드맵</h1>
+    <p class="subtitle">7세부터 중3까지 — 수학 개념과 코딩 학습의 연결고리</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 검색 -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="search" type="text" placeholder="수학 개념·코딩 개념·학년·도구로 검색 (예: 분수, 변수, 좌표, 평균, 초3, 파이썬)" autocomplete="off">
+      <button class="clear-btn" id="clearBtn" aria-label="검색 초기화">×</button>
+    </div>
+    <p class="search-meta" id="searchMeta"></p>
+    <div class="search-hints">
+      <button class="hint" data-q="분수">분수</button>
+      <button class="hint" data-q="좌표">좌표</button>
+      <button class="hint" data-q="함수">함수</button>
+      <button class="hint" data-q="평균">평균</button>
+      <button class="hint" data-q="확률">확률</button>
+      <button class="hint" data-q="음수">음수</button>
+      <button class="hint" data-q="변수">변수</button>
+      <button class="hint" data-q="파이썬">파이썬</button>
+      <button class="hint" data-q="AI">AI</button>
+      <button class="hint" data-q="중1">중1</button>
+    </div>
+  </div>
+
+  <!-- 교육과정 안내 -->
+  <div class="info-box">
+    <div class="info-title">교육부 고시 제2022-33호 · 2022 개정 교육과정 기준 (2022.12.22 고시)</div>
+    <div class="info-grid">
+      <p>· 적용 완료: 초1~6학년 · 중1~2학년 (2026년 현재)</p>
+      <p>· 적용 예정: 중3학년 (2027학년도 전면 완성)</p>
+      <p>· 유치원: 2019 개정 누리과정 (고시 제2019-189호)</p>
+      <p>· 초등 성취기준은 학년군(2년) 단위로 제시</p>
+    </div>
+    <div class="legend">
+      <span><span class="badge-new">2022</span> 2022 개정에서 추가·이동된 내용</span>
+    </div>
+  </div>
+
+  <!-- 탭 -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="curriculum" role="tab">
+      <span>학년별 수학 진도</span>
+      <span class="tab-count" id="count-curriculum"></span>
+    </button>
+    <button class="tab" data-tab="coding" role="tab">
+      <span>코딩별 필수 수학</span>
+      <span class="tab-count" id="count-coding"></span>
+    </button>
+    <button class="tab" data-tab="roadmap" role="tab">
+      <span>학년별 코딩 로드맵</span>
+      <span class="tab-count" id="count-roadmap"></span>
+    </button>
+  </nav>
+
+  <!-- ───────── Panel: 학년별 수학 진도 ───────── -->
+  <section class="panel active" id="panel-curriculum" data-panel="curriculum">
+
+    <div class="section">
+      <h2 class="section-title">유치원 · 7세</h2>
+      <p class="section-sub">2019 개정 누리과정 '자연탐구 — 수학적 탐구' 영역 · 독립 수학 교과 없음</p>
+      <div class="card searchable" data-keywords="유치원 7세 누리과정 만5세">
+        <div class="card-head">
+          <span class="pill pill-kinder">7세 (만 5세)</span>
+          <span class="card-title">누리과정 수학적 탐구</span>
+        </div>
+        <ul class="item-list">
+          <li>1~20 수 세기·읽기·쓰기</li>
+          <li>구체물로 더하기·빼기 경험</li>
+          <li>도형 인식 (원·삼각형·사각형)</li>
+          <li>크다·작다·같다·많다·적다 비교</li>
+          <li>순서 개념 (첫 번째, 두 번째…)</li>
+          <li>간단한 규칙 찾기·패턴 인식</li>
+        </ul>
+        <p class="card-note">※ 누리과정은 만 3~5세 통합 운영 — 정해진 '학년별' 성취기준 없이 연속적 발달 중심</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">초등 저학년</h2>
+      <p class="section-sub">1~2학년군 · 3~4학년군 (전반부) | 성취기준은 2년 단위로 제시됨</p>
+      <div class="grid grid-3">
+        <div class="card searchable" data-keywords="초1 초등1 초등1학년 1학년 100까지의수 짝수 홀수 시계 도형 패턴">
+          <div class="card-head"><span class="pill pill-elem1">초 1학년</span></div>
+          <ul class="item-list">
+            <li>100까지의 수</li>
+            <li>한·두 자리 덧셈·뺄셈</li>
+            <li>짝수·홀수</li>
+            <li>시계 읽기 (시·분)</li>
+            <li>여러 가지 도형 (삼·사각형·원)</li>
+            <li>규칙 찾기·패턴</li>
+          </ul>
+          <p class="card-note">※ 1~2학년군 성취기준</p>
+        </div>
+        <div class="card searchable" data-keywords="초2 초등2 초등2학년 2학년 세자리수 받아올림 받아내림 곱셈 구구단 길이 cm m 시간">
+          <div class="card-head"><span class="pill pill-elem1">초 2학년</span></div>
+          <ul class="item-list">
+            <li>세 자리 수</li>
+            <li>받아올림·내림 덧/뺄셈</li>
+            <li>곱셈 개념·구구단 (2~9단)</li>
+            <li>길이 측정 (cm, m)</li>
+            <li>시간과 시각 계산</li>
+            <li>분류하기·표와 그래프</li>
+          </ul>
+          <p class="card-note">※ 1~2학년군 성취기준</p>
+        </div>
+        <div class="card searchable" data-keywords="초3 초등3 초등3학년 3학년 네자리수 나눗셈 몫 나머지 분수 소수 원 반지름 지름 들이 무게">
+          <div class="card-head"><span class="pill pill-elem1">초 3학년</span></div>
+          <ul class="item-list">
+            <li>네 자리 이상의 수</li>
+            <li>나눗셈 (몫·나머지)</li>
+            <li>분수 기초 (등분할 개념)</li>
+            <li>소수 기초 (0.1 단위)</li>
+            <li>원 (반지름·지름·중심)</li>
+            <li>들이·무게 측정</li>
+          </ul>
+          <p class="card-note">※ 3~4학년군 성취기준</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">초등 고학년</h2>
+      <p class="section-sub">3~4학년군 (후반부) · 5~6학년군 | 2022 개정에서 속력·밀도·농도 추가, 그림그래프 삭제</p>
+      <div class="grid grid-3">
+        <div class="card searchable" data-keywords="초4 초등4 초등4학년 4학년 큰수 만 억 분수 소수 각도 각도기 삼각형 꺾은선그래프 등호 동치">
+          <div class="card-head"><span class="pill pill-elem2">초 4학년</span></div>
+          <ul class="item-list">
+            <li>큰 수 (만·억 자리)</li>
+            <li>분수·소수 덧셈·뺄셈</li>
+            <li>각도 측정 (각도기)</li>
+            <li>삼각형·사각형 분류</li>
+            <li>꺾은선 그래프</li>
+            <li>등호를 사용한 동치 관계 <span class="badge-new">2022</span></li>
+          </ul>
+          <p class="card-note">※ 3~4학년군 성취기준 / ※ 크기가 같은 각 작도 삭제</p>
+        </div>
+        <div class="card searchable" data-keywords="초5 초등5 초등5학년 5학년 약수 배수 최대공약수 최소공배수 분수 소수 곱셈 넓이 합동 대칭 평균 가능성 확률">
+          <div class="card-head"><span class="pill pill-elem2">초 5학년</span></div>
+          <ul class="item-list">
+            <li>약수·배수 (최대공약수·최소공배수)</li>
+            <li>분수·소수 곱셈</li>
+            <li>도형 넓이 (삼각형·사각형)</li>
+            <li>합동과 대칭</li>
+            <li><strong>평균</strong> (대푯값 입문)</li>
+            <li>가능성·경우 (확률 입문)</li>
+          </ul>
+          <p class="card-note">※ 5~6학년군 성취기준</p>
+        </div>
+        <div class="card searchable" data-keywords="초6 초등6 초등6학년 6학년 분수 소수 나눗셈 비율 백분율 비례식 비례배분 원주율 원의넓이 속력 밀도 농도 경우의수">
+          <div class="card-head"><span class="pill pill-elem2">초 6학년</span></div>
+          <ul class="item-list">
+            <li>분수·소수 나눗셈</li>
+            <li>비와 비율 (분수·소수·백분율)</li>
+            <li>비례식·비례배분</li>
+            <li>원의 넓이 (원주율 3.14 통일 <span class="badge-new">2022</span>)</li>
+            <li>속력·밀도·농도 <span class="badge-new">2022 추가</span></li>
+            <li>경우의 수 기초</li>
+          </ul>
+          <p class="card-note">※ 5~6학년군 성취기준 / ※ 그림그래프 삭제</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">중학교</h2>
+      <p class="section-sub">중1~2: 2022 개정 적용 완료(2025~2026년) / 중3: 2027학년도 전면 완성 예정</p>
+      <div class="grid grid-3">
+        <div class="card searchable" data-keywords="중1 중학1 중학교1학년 소인수분해 정수 유리수 음수 문자 식 일차방정식 좌표평면 정비례 반비례 도수분포표 히스토그램 대푯값 평균 중앙값 최빈값">
+          <div class="card-head">
+            <span class="pill pill-mid">중 1학년</span>
+            <span class="card-meta">2022 개정 적용</span>
+          </div>
+          <ul class="item-list">
+            <li>소인수분해</li>
+            <li>정수·유리수 <strong>(음수 도입!)</strong></li>
+            <li>문자와 식·일차방정식</li>
+            <li>좌표평면 (x, y축) · 정비례·반비례</li>
+            <li>기본 도형·평면/입체도형</li>
+            <li>도수분포표·히스토그램</li>
+            <li><strong>대푯값 (평균·중앙값·최빈값)</strong> <span class="badge-new">중3→중1 이동</span></li>
+          </ul>
+        </div>
+        <div class="card searchable" data-keywords="중2 중학2 중학교2학년 유리수 순환소수 단항식 다항식 일차부등식 연립방정식 일차함수 기울기 y절편 도형 증명 확률">
+          <div class="card-head">
+            <span class="pill pill-mid">중 2학년</span>
+            <span class="card-meta">2022 개정 적용</span>
+          </div>
+          <ul class="item-list">
+            <li>유리수와 순환소수</li>
+            <li>단항식·다항식 연산</li>
+            <li>일차부등식</li>
+            <li>연립방정식</li>
+            <li>일차함수 (기울기·y절편)</li>
+            <li>도형의 성질 + <strong>증명</strong> <span class="badge-new">증명 재도입</span></li>
+            <li>확률 (이론적·통계적 확률)</li>
+          </ul>
+        </div>
+        <div class="card searchable" data-keywords="중3 중학3 중학교3학년 제곱근 실수 루트 이차방정식 이차함수 최댓값 최솟값 삼각비 sin cos tan 피타고라스 산포도 분산 표준편차 상관관계 상자그림">
+          <div class="card-head">
+            <span class="pill pill-mid">중 3학년</span>
+            <span class="card-meta">2027 완성 예정</span>
+          </div>
+          <ul class="item-list">
+            <li>제곱근·실수 (√)</li>
+            <li>이차방정식</li>
+            <li>이차함수 + <strong>최댓값·최솟값</strong> <span class="badge-new">고1→중3 이동</span></li>
+            <li>삼각비 (sin·cos·tan)</li>
+            <li>피타고라스 정리</li>
+            <li>산포도 (분산·표준편차)</li>
+            <li>상관관계·상자 그림 <span class="badge-new">공학 도구 활용</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="card-note" style="margin-top:12px">※ 중학교 교육과정도 1~3학년군 단위로 편성 — 단, 실제 수업은 학년별 진행 / 대푯값(중앙값·최빈값)은 2022 개정에서 기존 중3→중1로 이동 / 분산·표준편차는 중3 유지</p>
+    </div>
+
+    <div class="empty-state" id="empty-curriculum">
+      <p class="em-title">검색 결과 없음</p>
+      <p class="em-sub">이 탭에서는 일치하는 항목을 찾지 못했습니다. 다른 탭도 확인해보세요.</p>
+    </div>
+  </section>
+
+  <!-- ───────── Panel: 코딩별 필수 수학 ───────── -->
+  <section class="panel" id="panel-coding" data-panel="coding">
+    <div class="info-box" style="margin-bottom:20px">
+      <p style="margin:0;color:var(--text-2);font-size:13px">각 코딩 분야에서 꼭 필요한 수학 개념과 교육과정 습득 학년을 정리했습니다. 학년 표기는 해당 개념을 처음 접하는 시점 기준입니다.</p>
+    </div>
+
+    <div class="domain-card searchable" data-keywords="블록코딩 엔트리 스크래치">
+      <div class="domain-head">
+        <span class="pill pill-block">블록코딩</span>
+        <span class="domain-name">엔트리 · 스크래치</span>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th style="width:22%">수학 개념</th><th style="width:50%">코딩에서 사용되는 곳</th><th style="width:28%">교육과정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr class="searchable" data-keywords="대소비교 if 조건문"><td>수의 대소 비교</td><td>if 조건문 — "점수 > 100이면 레벨업"</td><td><span class="pill pill-elem1">초 1학년군</span></td></tr>
+          <tr class="searchable" data-keywords="사칙연산 점수 계산"><td>기본 사칙연산</td><td>점수 합산, 체력 감소, 속도 계산</td><td><span class="pill pill-elem1">초 1~2학년군</span></td></tr>
+          <tr class="searchable" data-keywords="나머지 홀짝 모듈러"><td>나머지 연산</td><td>홀짝 판별, 주기적 패턴 만들기</td><td><span class="pill pill-elem1">초 3~4학년군</span></td></tr>
+          <tr class="searchable" data-keywords="각도 회전 방향"><td>각도 개념</td><td>캐릭터 회전 방향 설정 (0°~360°)</td><td><span class="pill pill-elem2">초 3~4학년군</span></td></tr>
+          <tr class="searchable" data-keywords="변수 식"><td>변수·식 개념</td><td>변수 선언·대입, 점수판·생명력 관리</td><td><span class="pill pill-elem2">초 4학년 (직관적)</span></td></tr>
+          <tr class="searchable" data-keywords="좌표 x y 위치"><td>좌표 (x, y)</td><td>캐릭터 위치 지정·이동 명령</td><td><span class="pill pill-mid">중 1학년 (정식)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="domain-card searchable" data-keywords="파이썬 Python 기초 입문">
+      <div class="domain-head">
+        <span class="pill pill-py">파이썬 기초</span>
+        <span class="domain-name">Python 입문 ~ 기초</span>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th style="width:22%">수학 개념</th><th style="width:50%">코딩에서 사용되는 곳</th><th style="width:28%">교육과정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr class="searchable" data-keywords="사칙연산 연산자 계산기"><td>사칙연산 +,-,*,/</td><td>기본 연산자, 계산기·환전기 프로그램</td><td><span class="pill pill-elem1">초 1~2학년군</span></td></tr>
+          <tr class="searchable" data-keywords="나머지 모듈로 홀짝"><td>나머지 연산 %</td><td>홀짝 판별 (n % 2 == 0), 나머지 계산</td><td><span class="pill pill-elem1">초 3~4학년군</span></td></tr>
+          <tr class="searchable" data-keywords="소수 실수 float"><td>소수(실수) 개념</td><td>float 자료형, 소수점 계산 처리</td><td><span class="pill pill-elem1">초 3~4학년군</span></td></tr>
+          <tr class="searchable" data-keywords="대소비교 조건문 if"><td>대소 비교 ==, &gt;, &lt;</td><td>if-elif-else 조건 분기</td><td><span class="pill pill-elem1">초 1~2학년군</span></td></tr>
+          <tr class="searchable" data-keywords="순서 위치 인덱스 리스트"><td>순서·위치 개념</td><td>리스트 인덱스 (0번째, 1번째, -1번째)</td><td><span class="pill pill-elem1">초 1~2학년군</span></td></tr>
+          <tr class="searchable" data-keywords="약수 배수 소수 판별"><td>약수·배수</td><td>소수 판별 알고리즘, for 반복 범위 설정</td><td><span class="pill pill-elem2">초 5~6학년군</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="domain-card searchable" data-keywords="파이썬 Python 심화 중급">
+      <div class="domain-head">
+        <span class="pill pill-py">파이썬 심화</span>
+        <span class="domain-name">Python 중급 이상</span>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th style="width:22%">수학 개념</th><th style="width:50%">코딩에서 사용되는 곳</th><th style="width:28%">교육과정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr class="searchable" data-keywords="비율 백분율 정확도"><td>비율·백분율</td><td>정확도 표현 (accuracy = 0.93 → 93%)</td><td><span class="pill pill-elem2">초 5~6학년군</span></td></tr>
+          <tr class="searchable" data-keywords="속력 비례 시뮬레이션"><td>속력·비례 개념</td><td>물리 시뮬레이션, 속도 계산 프로그램</td><td><span class="pill pill-elem2">초 5~6학년군 <span class="badge-new">2022</span></span></td></tr>
+          <tr class="searchable" data-keywords="정수 음수 인덱스"><td>정수 (음수 포함)</td><td>음수 인덱스 [-1], 온도·방향·좌표 처리</td><td><span class="pill pill-mid">중 1학년</span></td></tr>
+          <tr class="searchable" data-keywords="함수 def f(x)"><td>함수 y = f(x)</td><td>def 함수 정의 — 입력받아 처리 후 반환</td><td><span class="pill pill-mid">중 1학년</span></td></tr>
+          <tr class="searchable" data-keywords="좌표 그래프 matplotlib"><td>좌표계·그래프</td><td>matplotlib 시각화, (x, y) 데이터 플롯</td><td><span class="pill pill-mid">중 1학년</span></td></tr>
+          <tr class="searchable" data-keywords="제곱근 루트 거리"><td>제곱·제곱근 (√)</td><td>두 점 사이 거리 계산, 지수 연산</td><td><span class="pill pill-mid">중 3학년</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="domain-card searchable" data-keywords="AI 인공지능 머신러닝 데이터 분석">
+      <div class="domain-head">
+        <span class="pill pill-ai">AI 활용</span>
+        <span class="domain-name">데이터 분석 · 머신러닝 기초</span>
+      </div>
+      <table class="table">
+        <thead>
+          <tr><th style="width:22%">수학 개념</th><th style="width:50%">AI/데이터에서 사용되는 곳</th><th style="width:28%">교육과정 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr class="searchable" data-keywords="평균 손실함수 MSE"><td>평균</td><td>데이터 평균값, 손실 함수(MSE) 계산</td><td><span class="pill pill-elem2">초 5학년 (초5~6학년군)</span></td></tr>
+          <tr class="searchable" data-keywords="비율 백분율 정확도 Accuracy"><td>비율·백분율</td><td>모델 정확도 (Accuracy 87%), 데이터 분포</td><td><span class="pill pill-elem2">초 5~6학년군</span></td></tr>
+          <tr class="searchable" data-keywords="좌표 산점도 KNN"><td>좌표계·산점도</td><td>데이터 분포 시각화, K-최근접 이웃</td><td><span class="pill pill-mid">중 1학년</span></td></tr>
+          <tr class="searchable" data-keywords="대푯값 중앙값 최빈값 이상치"><td>대푯값 (중앙값·최빈값)</td><td>데이터 대표성 분석, 이상치 처리</td><td><span class="pill pill-mid">중 1학년 <span class="badge-new">중3→중1</span></span></td></tr>
+          <tr class="searchable" data-keywords="확률 베이즈 예측"><td>확률 이론</td><td>예측 확률 (P = 0.87), 베이즈 정리 기초</td><td><span class="pill pill-mid">중 2학년</span></td></tr>
+          <tr class="searchable" data-keywords="분산 표준편차 정규화"><td>분산·표준편차</td><td>데이터 품질 평가, 정규화·표준화</td><td><span class="pill pill-mid">중 3학년</span></td></tr>
+          <tr class="searchable" data-keywords="삼각비 피타고라스 벡터 CNN"><td>삼각비·피타고라스</td><td>벡터 유사도, 거리 계산, CNN 기초 원리</td><td><span class="pill pill-mid">중 3학년</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" id="empty-coding">
+      <p class="em-title">검색 결과 없음</p>
+      <p class="em-sub">이 탭에서는 일치하는 항목을 찾지 못했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ───────── Panel: 학년별 코딩 로드맵 ───────── -->
+  <section class="panel" id="panel-roadmap" data-panel="roadmap">
+    <div class="info-box" style="margin-bottom:20px">
+      <p style="margin:0;color:var(--text-2);font-size:13px">수학 습득 시기에 맞춰 각 단계에서 어떤 코딩을 배울 수 있는지 정리했습니다. 2022 개정 교육과정 변경사항을 반영했습니다.</p>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="7세 초1 유치원 언플러그드 비봇 알버트 컴퓨팅사고력">
+      <div class="step-marker" style="background:var(--c-kinder-bg);color:var(--c-kinder-tx);border-color:var(--c-kinder-bd)">7세<br>~초1</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">코딩 준비 단계</span>
+          <span class="roadmap-sub">컴퓨팅 사고력 기반 형성</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">활용 가능 수학</p>
+            <ul class="item-list">
+              <li>수의 대소 비교</li>
+              <li>순서·패턴 인식</li>
+              <li>방향 개념 (앞·뒤·왼·오른)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>언플러그드 코딩 게임</li>
+              <li>비봇·알버트 방향 명령</li>
+              <li>순서도 그리기 활동</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> 비봇, 알버트, 언플러그드 활동 (수학 교과 전 단계)</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="초2 초3 블록코딩 엔트리 스크래치 반복문 조건문 게임">
+      <div class="step-marker" style="background:var(--c-elem1-bg);color:var(--c-elem1-tx);border-color:var(--c-elem1-bd)">초2<br>~초3</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">블록코딩 입문</span>
+          <span class="roadmap-sub">반복·조건 블록으로 게임 제작</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">활용 가능 수학</p>
+            <ul class="item-list">
+              <li>덧셈·뺄셈·곱셈 구구단</li>
+              <li>나눗셈·나머지 (초3 습득)</li>
+              <li>수 비교 (if 조건)</li>
+              <li>분수·소수 기초 (초3)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>엔트리·스크래치 기초 게임</li>
+              <li>캐릭터 이동·점프 프로젝트</li>
+              <li>간단한 퀴즈 게임 제작</li>
+              <li>홀짝 판별 프로젝트 (초3)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> 엔트리, 스크래치</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="초4 초5 블록코딩 파이썬 turtle 각도 약수 평균 Arduino">
+      <div class="step-marker" style="background:var(--c-elem2-bg);color:var(--c-elem2-tx);border-color:var(--c-elem2-bd)">초4<br>~초5</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">블록코딩 심화 + 파이썬 입문</span>
+          <span class="roadmap-sub">각도·약수·평균 습득, Python 시작</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">활용 가능 수학</p>
+            <ul class="item-list">
+              <li>각도 (회전·방향 블록)</li>
+              <li>약수·배수 (반복 알고리즘)</li>
+              <li>분수·소수 곱셈 (초5)</li>
+              <li>평균·가능성 (초5)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>스크래치 슈팅·플랫폼 게임</li>
+              <li>파이썬 turtle 그래픽</li>
+              <li>계산기·환전기 프로그램</li>
+              <li>Arduino 기초 점멸 제어</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> 스크래치, 파이썬 turtle, Arduino</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="초6 파이썬 비율 백분율 경우의수 속력 리스트 함수">
+      <div class="step-marker" style="background:var(--c-py-bg);color:var(--c-py-tx);border-color:var(--c-py-bd)">초6</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">파이썬 기초 완성</span>
+          <span class="roadmap-sub">비율·경우의 수·속력으로 실용 프로그램</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">활용 가능 수학</p>
+            <ul class="item-list">
+              <li>비와 비율 (백분율 계산)</li>
+              <li>경우의 수 기초</li>
+              <li>속력·밀도·농도 <span class="badge-new">2022</span></li>
+              <li>비례식·비례배분</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>파이썬 리스트·딕셔너리 활용</li>
+              <li>할인율·환율 계산 프로그램</li>
+              <li>속력 시뮬레이션 <span class="badge-new">2022</span></li>
+              <li>경우의 수 탐색 코드</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> 파이썬, Replit, Arduino 심화</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="중1 파이썬 알고리즘 좌표 함수 음수 일차방정식 대푯값 matplotlib 정렬 탐색">
+      <div class="step-marker" style="background:var(--c-mid-bg);color:var(--c-mid-tx);border-color:var(--c-mid-bd)">중1</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">파이썬 심화 + 알고리즘 기초</span>
+          <span class="roadmap-sub">좌표·함수·음수·대푯값으로 진짜 프로그래밍</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">새롭게 활용 가능한 수학</p>
+            <ul class="item-list">
+              <li>좌표평면 (x, y축) — 정식 학습</li>
+              <li>정수·음수 (음수 인덱스 [-1])</li>
+              <li>일차방정식·정비례·반비례</li>
+              <li>대푯값 (중앙값·최빈값) <span class="badge-new">중3→중1</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>정렬·탐색 알고리즘 구현</li>
+              <li>matplotlib 그래프 시각화</li>
+              <li>데이터 기초 분석 (평균·중앙값)</li>
+              <li>def 함수 심화·재귀 함수</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> 파이썬 + matplotlib, 백준 OJ, Unity 기초</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="중2 AI 머신러닝 확률 일차함수 연립방정식 분류 Teachable Machine 회귀">
+      <div class="step-marker" style="background:var(--c-block-bg);color:var(--c-block-tx);border-color:var(--c-block-bd)">중2</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">AI 입문 + 알고리즘 중급</span>
+          <span class="roadmap-sub">확률·일차함수로 머신러닝 원리 이해</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">새롭게 활용 가능한 수학</p>
+            <ul class="item-list">
+              <li>확률 이론 (예측 확률 표현)</li>
+              <li>일차함수 y = ax + b</li>
+              <li>연립방정식 (최적화 개념)</li>
+              <li>부등식 (경계값·범위 설정)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>머신러닝 기초 (분류 모델)</li>
+              <li>Teachable Machine 활용</li>
+              <li>선형 회귀 원리 이해</li>
+              <li>다이나믹 프로그래밍 입문</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> scikit-learn, Teachable Machine, 백준 OJ</div>
+      </div>
+    </div>
+
+    <div class="roadmap-step searchable" data-keywords="중3 AI 데이터분석 pandas numpy 표준편차 이차함수 삼각비 피타고라스 KOI 정보올림피아드 TensorFlow">
+      <div class="step-marker" style="background:var(--c-ai-bg);color:var(--c-ai-tx);border-color:var(--c-ai-bd)">중3</div>
+      <div class="roadmap-card">
+        <div class="roadmap-head">
+          <span class="roadmap-title">AI 심화 + 경쟁 프로그래밍</span>
+          <span class="roadmap-sub">표준편차·이차함수·삼각비 풀 활용 (2027 완성)</span>
+        </div>
+        <div class="roadmap-cols">
+          <div>
+            <p class="roadmap-col-title">새롭게 활용 가능한 수학</p>
+            <ul class="item-list">
+              <li>분산·표준편차 (데이터 정규화)</li>
+              <li>이차함수 최댓값·최솟값 <span class="badge-new">고1→중3</span></li>
+              <li>삼각비 (벡터 방향·각도 계산)</li>
+              <li>피타고라스 (유클리드 거리)</li>
+            </ul>
+          </div>
+          <div>
+            <p class="roadmap-col-title">코딩 활동</p>
+            <ul class="item-list">
+              <li>데이터 분석 (pandas, numpy)</li>
+              <li>이차 최적화 문제 코딩</li>
+              <li>Arduino 삼각함수 서보 제어</li>
+              <li>KOI·정보올림피아드 도전</li>
+            </ul>
+          </div>
+        </div>
+        <div class="roadmap-tools"><strong>추천 도구:</strong> pandas, TensorFlow 기초, KOI 1차 준비 / ※ 중3 2022 개정은 2027학년도 완성 적용 예정</div>
+      </div>
+    </div>
+
+    <div class="empty-state" id="empty-roadmap">
+      <p class="em-title">검색 결과 없음</p>
+      <p class="em-sub">이 탭에서는 일치하는 항목을 찾지 못했습니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>디랩코딩 평택캠퍼스</strong> · 학습 가이드</p>
+    <p style="margin-top:4px">교육부 2022 개정 교육과정 (고시 제2022-33호) 기준 · 2026년 4월 작성</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const searchInput = document.getElementById('search');
+  const clearBtn = document.getElementById('clearBtn');
+  const searchMeta = document.getElementById('searchMeta');
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  const hints = document.querySelectorAll('.hint');
+
+  // 탭 전환
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+    });
+  });
+
+  // 텍스트 노드 안에서만 안전하게 하이라이트
+  function unhighlightAll(){
+    document.querySelectorAll('mark').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+  function highlightInElement(el, term){
+    if(!term) return;
+    const lower = term.toLowerCase();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if(node.parentElement.closest('script,style')) return NodeFilter.FILTER_REJECT;
+        if(node.nodeValue.toLowerCase().indexOf(lower) === -1) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const targets = [];
+    let n;
+    while(n = walker.nextNode()){ targets.push(n); }
+    targets.forEach(node => {
+      const text = node.nodeValue;
+      const lowText = text.toLowerCase();
+      const frag = document.createDocumentFragment();
+      let i = 0;
+      let idx;
+      while((idx = lowText.indexOf(lower, i)) !== -1){
+        if(idx > i) frag.appendChild(document.createTextNode(text.slice(i, idx)));
+        const m = document.createElement('mark');
+        m.textContent = text.slice(idx, idx + term.length);
+        frag.appendChild(m);
+        i = idx + term.length;
+      }
+      if(i < text.length) frag.appendChild(document.createTextNode(text.slice(i)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  // 매치 검사: textContent + data-keywords + 부모(table row의 경우)에서도 검색
+  function itemMatches(el, term){
+    if(!term) return true;
+    const lower = term.toLowerCase();
+    const text = (el.textContent || '').toLowerCase();
+    const kw = (el.dataset.keywords || '').toLowerCase();
+    return text.indexOf(lower) !== -1 || kw.indexOf(lower) !== -1;
+  }
+
+  // 검색 실행
+  function runSearch(){
+    const term = searchInput.value.trim();
+    unhighlightAll();
+    clearBtn.classList.toggle('show', !!term);
+
+    let totalMatches = 0;
+    const counts = { curriculum: 0, coding: 0, roadmap: 0 };
+
+    panels.forEach(panel => {
+      const panelKey = panel.dataset.panel;
+      const items = panel.querySelectorAll('.searchable');
+      let panelMatches = 0;
+
+      // 도메인 카드(코딩 탭)는 자식 row가 매치되면 부모도 보여야 함 → 두 단계로 처리
+      // 1단계: 모든 .searchable 요소의 매치 여부 표시
+      items.forEach(item => {
+        const matched = itemMatches(item, term);
+        item.dataset.matched = matched ? '1' : '0';
+      });
+
+      // 2단계: 부모 컨테이너(.domain-card)가 자식 매치 시 표시
+      const containers = panel.querySelectorAll('.domain-card');
+      containers.forEach(c => {
+        const childRows = c.querySelectorAll('tr.searchable');
+        const anyChildMatch = Array.from(childRows).some(r => r.dataset.matched === '1');
+        const containerSelfMatch = itemMatches(c, term);
+        if(!term || containerSelfMatch || anyChildMatch){
+          c.classList.remove('hidden');
+        } else {
+          c.classList.add('hidden');
+        }
+      });
+
+      // 3단계: 일반 카드/스텝/행 표시 토글
+      items.forEach(item => {
+        const isMatch = item.dataset.matched === '1' || !term;
+        item.classList.toggle('hidden', !isMatch);
+        if(isMatch && term){
+          panelMatches++;
+        }
+      });
+
+      // 코딩 탭의 도메인 카드도 매치 카운트에 포함 (도메인 자체 매치)
+      if(panelKey === 'coding' && term){
+        // panelMatches 는 위 루프에서 .searchable 모두 카운트했으므로 도메인+row 합산 상태
+      }
+
+      counts[panelKey] = panelMatches;
+      totalMatches += panelMatches;
+
+      // 빈 상태
+      const empty = panel.querySelector('.empty-state');
+      if(empty){
+        empty.classList.toggle('show', !!term && panelMatches === 0);
+      }
+    });
+
+    // 탭 카운트 업데이트
+    Object.keys(counts).forEach(k => {
+      const badge = document.getElementById('count-' + k);
+      if(badge){
+        if(term && counts[k] > 0){
+          badge.textContent = counts[k];
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      }
+    });
+
+    // 메타 텍스트
+    if(term){
+      if(totalMatches === 0){
+        searchMeta.innerHTML = '<strong>"' + escapeHTML(term) + '"</strong> 에 일치하는 결과가 없습니다.';
+      } else {
+        searchMeta.innerHTML = '<strong>"' + escapeHTML(term) + '"</strong> 검색 결과 ' + totalMatches + '건';
+      }
+    } else {
+      searchMeta.textContent = '';
+    }
+
+    // 하이라이트 적용 (매치된 항목 내부에서만)
+    if(term){
+      document.querySelectorAll('.searchable:not(.hidden)').forEach(el => {
+        highlightInElement(el, term);
+      });
+    }
+  }
+
+  function escapeHTML(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // 디바운스
+  let timer;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 80);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    runSearch();
+    searchInput.focus();
+  });
+
+  hints.forEach(h => {
+    h.addEventListener('click', () => {
+      searchInput.value = h.dataset.q;
+      runSearch();
+      searchInput.focus();
+    });
+  });
+
+  // 초기 상태
+  runSearch();
+
+  // 단축키: Esc로 검색 초기화, /로 검색 포커스
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && document.activeElement === searchInput){
+      searchInput.value = '';
+      runSearch();
+      searchInput.blur();
+    }
+    if(e.key === '/' && document.activeElement !== searchInput){
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
